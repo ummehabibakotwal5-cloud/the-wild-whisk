@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://the-wild-whisk.pages.dev/sitemap.xml

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wild Whisk | Custom Cakes &amp; Home Bakery in Belagavi</title>
+<meta name="description" content="The Wild Whisk is a home bakery in Belagavi, Karnataka crafting bento, chocolate, customised, vintage and celebration cakes. Order on WhatsApp or Instagram.">
+<meta property="og:title" content="The Wild Whisk | Home Bakery, Belagavi">
+<meta property="og:description" content="Handcrafted cakes, vintage Lambeth designs, bento cakes and desserts. Order on WhatsApp or Instagram.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://the-wild-whisk.pages.dev/">
+<meta property="og:image" content="https://jwrbnsvvkzataufxoppv.supabase.co/storage/v1/object/public/Menu/vintage_lambeth_cake.jpeg">
+<meta name="theme-color" content="#FFFAF6">
+<link rel="canonical" href="https://the-wild-whisk.pages.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C98583'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='white' font-family='serif'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://jwrbnsvvkzataufxoppv.supabase.co" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"The Wild Whisk","url":"https://the-wild-whisk.pages.dev/","sameAs":["https://www.instagram.com/thewildwhisk_co/"],"address":{"@type":"PostalAddress","addressLocality":"Belagavi","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
+</head>
+<body>
+<a class="skip" href="#creations">Skip to our creations</a>
+<header class="nav" id="top">
+  <a class="brand" href="#home">The Wild Whisk</a>
+  <button class="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+  <nav id="links" aria-label="Main">
+    <a href="#home">Home</a><a href="#creations">Creations</a><a href="#specials" id="navSpecials" hidden>Specials</a><a href="#custom">Custom Order</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="eyebrow">Home bakery · Belagavi</p>
+    <h1>Cakes made with <em>love</em>, whisked wild.</h1>
+    <p class="lead">Handcrafted bento, chocolate, vintage and custom celebration cakes, baked in small batches in Belagavi, Karnataka.</p>
+    <div class="actions"><a class="btn" href="#creations">View Our Work</a><a class="btn ghost" href="#custom">Order Now</a></div>
+  </div>
+  <div class="hero-img"><img id="heroImg" alt="Vintage Lambeth cake by The Wild Whisk" width="600" height="700" fetchpriority="high"></div>
+</section>
+
+<section class="section" id="featured">
+  <h2 class="title">Featured Cakes</h2>
+  <p class="sub">A few of our favourite creations</p>
+  <div class="feat" id="featGrid"></div>
+</section>
+
+<section class="section alt" id="creations">
+  <h2 class="title">Our Creations</h2>
+  <p class="sub">Cakes we have made for our customers. Love one? Order something similar below.</p>
+  <div class="tools">
+    <label class="search"><span class="sr">Search cakes</span><input id="search" type="search" placeholder="Search cakes, e.g. vintage, truffle…" autocomplete="off"></label>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No cakes found. Try another search, or message us for a custom design.</p>
+</section>
+
+<section class="section" id="specials" hidden>
+  <h2 class="title">Specials</h2>
+  <p class="sub">Limited festive and giveaway specials</p>
+  <div class="grid" id="spGrid"></div>
+</section>
+
+<section class="section" id="custom">
+  <h2 class="title">Design Your Custom Cake</h2>
+  <p class="sub">Fill in your details and send them to us. We will reply with the final price.</p>
+  <form id="cakeForm" class="cform">
+    <fieldset><legend>1. Cake shape</legend><div class="opts" id="shapeGroup"></div></fieldset>
+    <fieldset><legend>2. Cake weight</legend><div class="opts" id="weightGroup"></div>
+      <input type="text" id="customWeight" class="extra" placeholder="Enter custom weight (e.g. 5kg)" aria-label="Custom weight" hidden></fieldset>
+    <fieldset><legend>3. Flavour</legend><div class="opts" id="flavourGroup"></div>
+      <input type="text" id="customFlavour" class="extra" placeholder="Enter your preferred flavour" aria-label="Custom flavour" hidden></fieldset>
+    <fieldset><legend>4. Reference photo</legend>
+      <label class="upload" for="cakePhoto"><span id="uploadPrompt">Tap to choose your inspiration photo</span><input type="file" id="cakePhoto" accept="image/*" hidden><img id="previewImg" alt="Your reference photo preview" hidden></label>
+      <small>A link cannot carry photos, so please send this photo in the chat after opening WhatsApp or Instagram.</small></fieldset>
+    <fieldset><legend>5. Message on the cake</legend><input type="text" id="cakeMessage" placeholder="e.g. Happy Birthday Riya!" aria-label="Message on the cake"></fieldset>
+    <fieldset><legend>6. Date, time and notes</legend>
+      <div class="two"><input type="date" id="deliveryDate" aria-label="Date needed" required><input type="time" id="deliveryTime" aria-label="Time needed" required></div>
+      <textarea id="extraNotes" rows="3" placeholder="Extra instructions, colours or dietary notes…" aria-label="Extra notes"></textarea></fieldset>
+    <button class="btn" type="submit">Prepare My Order</button>
+  </form>
+  <div class="summary" id="summaryCard" hidden>
+    <h3 class="title sm">Your order is ready</h3>
+    <p>Send these details (and your reference photo in the chat) and wait for our reply with the final price.</p>
+    <pre id="summaryText"></pre>
+    <div class="actions">
+      <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Send Order on WhatsApp</a>
+      <button class="btn ghost" type="button" id="copyIg">Copy Order &amp; Open Instagram</button>
+    </div>
+    <p class="note" id="copyNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section alt" id="reviews">
+  <h2 class="title">Reviews</h2>
+  <p class="sub">Kind words from our customers</p>
+  <div class="revs" id="reviewGrid"></div>
+  <p class="empty" id="noReviews" hidden>Customer reviews are coming soon. Ordered from us? We would love to hear from you!</p>
+  <div class="actions center">
+    <a class="btn" id="revWa" href="#" target="_blank" rel="noopener">Share Your Review on WhatsApp</a>
+    <a class="btn ghost" id="revIg" href="#" target="_blank" rel="noopener">Message Us on Instagram</a>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="about-box">
+    <h2 class="title">About The Wild Whisk</h2>
+    <p>The Wild Whisk is a home bakery in Belagavi, Karnataka. Every cake is baked fresh to order, from soft vintage Lambeth designs and rich chocolate truffles to playful bento cakes and fully customised celebration pieces.</p>
+    <p>Whether it is a birthday, engagement or a small "just because" moment, we design each cake around your story.</p>
+  </div>
+</section>
+
+<section class="section alt" id="contact">
+  <h2 class="title">How to Order</h2>
+  <p class="sub">Two easy ways to reach us</p>
+  <ol class="steps">
+    <li><b>Pick a design</b> from the collection, or share your own idea.</li>
+    <li><b>Message us</b> with date, weight, flavour and message on the cake.</li>
+    <li><b>Confirm</b> the details and pricing with us. Please order a few days ahead.</li>
+  </ol>
+  <div class="actions center">
+    <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn ghost" id="igBtn" href="https://www.instagram.com/thewildwhisk_co/" target="_blank" rel="noopener">Order on Instagram</a>
+  </div>
+  <p class="note" id="waNote" hidden>WhatsApp number not set yet. See README (edit <code>script.js</code>).</p>
+</section>
+</main>
+
+<footer>
+  <p class="brand">The Wild Whisk</p>
+  <p><a href="https://www.instagram.com/thewildwhisk_co/" target="_blank" rel="noopener">@thewildwhisk_co</a> · Belagavi, Karnataka, India</p>
+  <p class="small">© <span id="yr"></span> The Wild Whisk. All rights reserved.</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+  <button class="lb-x" aria-label="Close preview">×</button>
+  <button class="lb-n prev" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><a class="btn sm" id="lbOrder" href="#" target="_blank" rel="noopener">Enquire about this cake</a></figure>
+  <button class="lb-n next" aria-label="Next">›</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
